@@ -1,5 +1,4 @@
 
-```markdown
 # Portafolio Académico
 
 Portafolio de proyectos desarrollados durante la carrera de **Ingeniería en Sistemas**.
