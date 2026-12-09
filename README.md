@@ -1,6 +1,4 @@
 
-Además, tu `portafolio` principal lo mejoraría para que actúe como una **página de inicio**, por ejemplo:
-
 ```markdown
 # Portafolio Académico
 
@@ -13,7 +11,15 @@ Portafolio de proyectos desarrollados durante la carrera de **Ingeniería en Sis
 ### 🗄️ Bases de Datos I
 Diseño, normalización, SQL y PostgreSQL.
 
-[Ver proyectos →](ENLACE)
+#### Pet Home Boarding — Sistema de alojamiento para mascotas
+
+**Periodo:** 2026-1 | **Estado:** Completado
+
+Aplicación de escritorio para gestionar alojamiento y cuidado de mascotas. Incluye gestión de usuarios, mascotas, alojamientos, reservas, pagos y reportes, con paneles para usuarios, cuidadores y administradores.
+
+**Tecnologías:** Java · Swing · PostgreSQL · JDBC
+
+[Ver proyecto y documentación →](https://github.com/AlejandraIturralde/proyecto_base_1)
 
 ### ☕ Programación Orientada a Objetos
 Desarrollo de aplicaciones utilizando Java y principios de POO.
