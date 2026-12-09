@@ -21,9 +21,18 @@ Aplicación de escritorio para gestionar alojamiento y cuidado de mascotas. Incl
 [Ver proyecto y documentación →](https://github.com/AlejandraIturralde/proyecto_base_1)
 
 ### ☕ Programación Orientada a Objetos
+
 Desarrollo de aplicaciones utilizando Java y principios de POO.
 
-[Ver proyectos →](ENLACE)
+#### SAY Farm! — Simulador de granja
+
+**Periodo:** [2026-1] | **Estado:** Completado
+
+Juego de escritorio que permite gestionar parcelas, cultivar alimentos, cuidar animales y guardar partidas por jugador. Aplica abstracción, herencia, encapsulamiento, interfaces y polimorfismo.
+
+**Tecnologías:** Java · Swing · Serialización de objetos
+
+[Ver proyecto y documentación →](https://github.com/AlejandraIturralde/Proyecto_POO)
 
 ### 🧩 Estructuras de Datos
 Implementación de estructuras de datos y algoritmos.
