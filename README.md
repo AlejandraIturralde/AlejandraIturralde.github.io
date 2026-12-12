@@ -19,7 +19,7 @@ Diseño de bases de datos relacionales, SQL y PostgreSQL.
   <a href="hotel-mascotas.png">
     <img src="hotel-mascotas.png"
          alt="Vista principal de Pet Home Boarding"
-         width="760">
+         width="600">
   </a>
 </p>
 
