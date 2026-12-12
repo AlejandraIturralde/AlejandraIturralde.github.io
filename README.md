@@ -1,62 +1,93 @@
+# Alejandra Iturralde
+### Portafolio académico · Ingeniería en Sistemas
 
-# Portafolio Académico
+Bienvenido a mi portafolio. Aquí comparto los proyectos que he desarrollado durante mi formación, las tecnologías utilizadas y los aprendizajes de cada experiencia.
 
-Portafolio de proyectos desarrollados durante la carrera de **Ingeniería en Sistemas**.
+[Mi perfil de GitHub](https://github.com/AlejandraIturralde)
 
 ---
 
-## Materias
+## 📂 Proyectos por materia
 
 ### 🗄️ Bases de Datos I
-Diseño, normalización, SQL y PostgreSQL.
 
-#### Pet Home Boarding — Sistema de alojamiento para mascotas
+Diseño de bases de datos relacionales, SQL y PostgreSQL.
 
-**Periodo:** 2026-1 | **Estado:** Completado
+#### Pet Home Boarding
+**Sistema de alojamiento y cuidado de mascotas**
 
-Aplicación de escritorio para gestionar alojamiento y cuidado de mascotas. Incluye gestión de usuarios, mascotas, alojamientos, reservas, pagos y reportes, con paneles para usuarios, cuidadores y administradores.
+**Periodo:** 2026-1  
+**Estado:** Completado
 
-**Tecnologías:** Java · Swing · PostgreSQL · JDBC
+Aplicación de escritorio para administrar mascotas, alojamientos y reservas, con paneles para usuarios, cuidadores y administradores.
 
-[Ver proyecto y documentación →](https://github.com/AlejandraIturralde/proyecto_base_1)
+**Funciones principales**
+- Gestión de usuarios y mascotas.
+- Reservas de alojamiento y registro de cuidados.
+- Gestión de pagos y transporte.
+- Reportes en PDF.
+
+**Tecnologías:** `Java` · `Swing` · `PostgreSQL` · `JDBC`
+
+[Explorar proyecto y documentación →](https://github.com/AlejandraIturralde/proyecto_base_1)
+
+---
 
 ### ☕ Programación Orientada a Objetos
 
-Desarrollo de aplicaciones utilizando Java y principios de POO.
+Modelado de clases y aplicación de los principios de POO en Java.
 
-#### SAY Farm! — Simulador de granja
+#### SAY Farm!
+**Simulador de granja**
 
-**Periodo:** [2026-1] | **Estado:** Completado
+Juego de escritorio para administrar una granja y conservar el progreso de cada jugador.
 
-Juego de escritorio que permite gestionar parcelas, cultivar alimentos, cuidar animales y guardar partidas por jugador. Aplica abstracción, herencia, encapsulamiento, interfaces y polimorfismo.
+**Funciones principales**
+- Siembra, riego y cosecha de cultivos.
+- Cuidado de animales y recolección de productos.
+- Gestión de parcelas y avance del tiempo.
+- Guardado y recuperación de partidas.
 
-**Tecnologías:** Java · Swing · Serialización de objetos
+**Conceptos aplicados:** abstracción, encapsulamiento, herencia, interfaces y polimorfismo.
 
-[Ver proyecto y documentación →](https://github.com/AlejandraIturralde/Proyecto_POO)
+**Tecnologías:** `Java` · `Swing` · `Serialización de objetos`
+
+[Explorar proyecto y documentación →](https://github.com/AlejandraIturralde/Proyecto_POO)
+
+---
 
 ### 🧩 Estructuras de Datos
+
 Implementación de estructuras de datos y algoritmos.
 
-[Ver proyectos →](ENLACE)
+*Próximamente se incorporarán proyectos.*
+
+---
 
 ### 🗃️ Bases de Datos II
+
 SQL avanzado, funciones, procedimientos y triggers.
 
-[Ver proyectos →](ENLACE)
+*Próximamente se incorporarán proyectos.*
+
+---
 
 ### 💻 Lenguajes de Programación
-Proyectos en Python, C, C++ y otros paradigmas de programación.
 
-[Ver proyectos →](ENLACE)
+Exploración de lenguajes y paradigmas de programación.
 
----
-
-## Tecnologías
-
-`Java` · `Python` · `C` · `C++` · `PostgreSQL` · `Git` · `GitHub`
+*Próximamente se incorporarán proyectos.*
 
 ---
 
-## Sobre mí
+## 👩‍💻 Sobre mí
 
-Estudiante de Ingeniería en Sistemas interesada en desarrollo de software, bases de datos y tecnología.
+Soy Alejandra Iturralde, estudiante de Ingeniería en Sistemas, interesada en el desarrollo de software y las bases de datos.
+
+Este portafolio reúne mi trabajo académico y refleja mi proceso de aprendizaje mediante proyectos, documentación y control de versiones.
+
+---
+
+## 🛠️ Tecnologías utilizadas en estos proyectos
+
+`Java` · `Swing` · `PostgreSQL` · `JDBC` · `Git` · `GitHub`
