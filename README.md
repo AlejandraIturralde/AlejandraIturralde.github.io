@@ -15,6 +15,7 @@ Diseño de bases de datos relacionales, SQL y PostgreSQL.
 
 #### Pet Home Boarding
 **Sistema de alojamiento y cuidado de mascotas**
+![Pantalla de Pet Home Boarding](hotel-mascotas.png)
 
 **Periodo:** 2026-1  
 **Estado:** Completado
