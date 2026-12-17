@@ -3,42 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio académico de Alejandra Iturralde. Aplicaciones, videojuegos, bases de datos, programación lógica y arquitectura.">
+  <meta name="description" content="Portafolio académico de Alejandra Iturralde. Proyectos de software, bases de datos, videojuegos y arquitectura de computadores.">
   <title>Alejandra Iturralde · Portafolio académico</title>
 
   <style>
     :root {
       color-scheme: light;
-      --bg: #f8f6f2;
-      --surface: #fffefa;
-      --ink: #292532;
-      --muted: #69626f;
-      --line: #ded8e2;
-      --accent: #61427f;
-      --soft: #eee6f5;
-      --hero: #342742;
+      --page: #f2f6f7;
+      --surface: #ffffff;
+      --ink: #132832;
+      --muted: #4d636d;
+      --line: #d4e2e6;
+      --accent: #006b64;
+      --accent-ink: #ffffff;
+      --tint: #e2f3ef;
+      --hero: #102c38;
+      --hero-ink: #f3fbfd;
+      --hero-muted: #bed1d8;
+      --hero-accent: #a7f1d8;
+      --shadow: 0 12px 28px #1737450c;
     }
 
     body.dark {
       color-scheme: dark;
-      --bg: #18151e;
-      --surface: #24202c;
-      --ink: #f7f0fc;
-      --muted: #bfb4cc;
-      --line: #43384e;
-      --accent: #d3b6ef;
-      --soft: #382b47;
-      --hero: #261d32;
+      --page: #0d1920;
+      --surface: #14262f;
+      --ink: #eff8fa;
+      --muted: #bbccd2;
+      --line: #304650;
+      --accent: #a7f1d8;
+      --accent-ink: #10352e;
+      --tint: #1b3b3b;
+      --hero: #10242e;
+      --shadow: 0 12px 28px #00000030;
     }
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
 
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--bg);
+      background: var(--page);
       font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
@@ -54,167 +64,205 @@
     }
 
     .wrap {
-      width: min(1220px, 90%);
+      width: min(1180px, calc(100% - 40px));
       margin-inline: auto;
     }
 
     .skip {
-      position: absolute;
-      z-index: 2;
-      top: -100px;
-      left: 12px;
-      padding: 10px;
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--surface);
+      transform: translateY(-150%);
+    }
+
+    .skip:focus { transform: translateY(0); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      border-bottom: 1px solid var(--line);
       background: var(--surface);
     }
 
-    .skip:focus { top: 10px; }
-
-    header {
-      background: var(--hero);
-      color: #fcf8ff;
-    }
-
-    header :focus-visible { outline-color: #e5cef8; }
-
-    nav {
+    .nav {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      min-height: 64px;
       gap: 12px;
-      padding: 20px 0;
-      border-bottom: 1px solid #ffffff35;
     }
 
     .brand {
-      font-size: 1.5rem;
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      color: var(--accent);
+      background: var(--tint);
       font-weight: 850;
       text-decoration: none;
     }
 
-    .nav-links, .hero-links, .filters, .tags {
+    .nav-links {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: clamp(10px, 3vw, 24px);
+      font-size: .88rem;
     }
 
-    .nav-links { gap: 16px; font-size: .9rem; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
 
-    .theme {
-      padding: 7px 13px;
-      border: 1px solid #ffffff80;
-      border-radius: 30px;
-      background: transparent;
-      color: inherit;
+    .theme, .chip, .button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--ink);
+      background: var(--surface);
+      font-weight: 650;
     }
+
+    .theme { font-size: .8rem; white-space: nowrap; }
 
     .hero {
+      color: var(--hero-ink);
+      background:
+        radial-gradient(ellipse at 85% 10%, #245860 0, transparent 48%),
+        var(--hero);
+    }
+
+    .hero-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(28px, 6vw, 76px);
       align-items: center;
-      gap: clamp(24px, 5vw, 70px);
-      padding: 62px 0 72px;
+      padding-block: clamp(46px, 8vw, 96px);
     }
 
     .eyebrow {
+      margin: 0;
       font-size: .75rem;
-      font-weight: 750;
+      font-weight: 780;
       letter-spacing: .12em;
       text-transform: uppercase;
     }
 
-    .hero .eyebrow, .hero-description { color: #e3d5ec; }
+    .hero .eyebrow { color: var(--hero-accent); }
 
     h1 {
-      margin: 20px 0;
-      font-size: clamp(3rem, 7vw, 6.4rem);
+      margin: 14px 0 20px;
+      font-size: clamp(3rem, 8vw, 6.3rem);
+      line-height: .95;
       letter-spacing: -.065em;
-      line-height: .98;
     }
 
-    .hero-description { max-width: 470px; }
-    .hero-links { margin-top: 24px; gap: 20px; }
-    .hero-total { margin-top: 26px; font-weight: 750; }
-
-    .index h2 {
-      margin: 0 0 14px;
-      font-size: 1.3rem;
+    .intro {
+      max-width: 500px;
+      margin: 0 0 24px;
+      color: var(--hero-muted);
+      font-size: 1.05rem;
     }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: #10352e;
+      background: var(--hero-accent);
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .hero :focus-visible { outline-color: var(--hero-accent); }
+
+    .hero-index {
+      padding: clamp(16px, 3vw, 26px);
+      border: 1px solid #ffffff35;
+      border-radius: 18px;
+      background: #ffffff0a;
+    }
+
+    .hero-index h2 { margin: 0 0 8px; font-size: 1.12rem; }
 
     .index-row {
       display: grid;
-      grid-template-columns: 100px 1fr;
-      gap: 12px;
-      align-items: start;
-      padding: 14px 16px;
-      margin: 7px 0;
-      border-radius: 9px;
-      color: #32263d;
-      background: #eee5f2;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid #ffffff23;
+      font-size: .83rem;
     }
 
-    .index-row:nth-of-type(2) { background: #e1d4e8; }
-    .index-row:nth-of-type(3) { background: #d6c4df; }
-    .index-row:nth-of-type(4) { background: #c8b3d6; }
-    .index-row:nth-of-type(5) { background: #b9a0c8; }
-
-    .index-row:nth-of-type(6) {
-      background: #594565;
-      color: white;
-    }
-
-    .index-row strong { font-size: .8rem; }
+    .index-row strong { color: var(--hero-accent); }
 
     .index-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 3px 14px;
-      font-size: .85rem;
+      gap: 4px 13px;
     }
 
-    main { padding: 54px 0; }
+    main { padding-block: 48px 64px; }
 
-    .section-title {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.1;
+    .section-head h2, .about h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
       letter-spacing: -.04em;
     }
 
     .search-label {
       display: block;
-      margin: 25px 0 7px;
-      font-weight: 650;
+      margin: 22px 0 6px;
+      font-size: .88rem;
+      font-weight: 700;
     }
 
     .search {
-      width: min(100%, 480px);
-      padding: 10px 14px;
+      width: min(100%, 460px);
+      padding: 11px 14px;
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 10px;
       color: var(--ink);
       background: var(--surface);
     }
 
-    .filters { margin-top: 15px; }
-
-    .filter, .close, .reset {
-      padding: 7px 13px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: var(--surface);
-      color: var(--ink);
-      font-size: .85rem;
+    .filters, .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
-    .filter[aria-pressed="true"] {
+    .filters { margin: 14px 0; }
+
+    .chip {
+      padding: 6px 12px;
+      font-size: .82rem;
+    }
+
+    .chip[aria-pressed="true"] {
       border-color: var(--accent);
       background: var(--accent);
-      color: var(--bg);
+      color: var(--accent-ink);
     }
 
-    .results { color: var(--muted); font-size: .85rem; }
+    .results {
+      margin: 12px 0 18px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
 
     .grid {
       display: grid;
@@ -227,135 +275,147 @@
       flex-direction: column;
       min-width: 0;
       overflow: hidden;
-      scroll-margin-top: 22px;
       border: 1px solid var(--line);
-      border-radius: 15px;
+      border-radius: 17px;
       background: var(--surface);
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 25px #00000012;
+      box-shadow: var(--shadow);
     }
 
     .media {
       position: relative;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
-      color: white;
-      background: var(--cover);
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(140deg, var(--cover), #102c38);
+      color: #ffffff;
     }
 
     .placeholder {
-      display: grid;
-      align-content: end;
+      display: flex;
+      align-items: end;
       height: 100%;
-      padding: 22px;
-      font-size: 1.05rem;
-      font-weight: 700;
+      padding: 20px;
+      font-size: 1.25rem;
+      font-weight: 750;
     }
 
-    .image-button {
+    .preview {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       padding: 0;
       border: 0;
-      background: var(--cover);
+      background: transparent;
+      opacity: 0;
+      visibility: hidden;
     }
 
-    .image-button img {
+    .preview.ready {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* La miniatura llena el marco sin deformar la captura. */
+    .preview img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .25s ease;
     }
 
-    .image-button:focus-visible {
+    .preview:hover img { transform: scale(1.025); }
+
+    .preview:focus-visible {
       outline-color: white;
       outline-offset: -5px;
     }
 
     .zoom {
       position: absolute;
-      right: 10px;
-      bottom: 10px;
+      right: 9px;
+      bottom: 9px;
       padding: 4px 9px;
-      border-radius: 16px;
+      border-radius: 8px;
       color: white;
-      background: #1a1522eb;
-      font-size: .72rem;
-      pointer-events: none;
+      background: #10242eef;
+      font-size: .73rem;
     }
 
     .content {
       display: flex;
-      flex-direction: column;
       flex: 1;
-      padding: 21px;
+      flex-direction: column;
+      padding: 18px;
     }
 
     .subject {
       color: var(--accent);
-      font-size: .71rem;
-      font-weight: 750;
-      text-transform: uppercase;
-      letter-spacing: .06em;
+      font-size: .72rem;
+      font-weight: 760;
     }
 
-    h3 {
-      margin: 8px 0;
-      font-size: 1.35rem;
+    .card h3 {
+      margin: 6px 0 9px;
+      font-size: 1.3rem;
       line-height: 1.2;
+      letter-spacing: -.025em;
     }
 
-    .meta, .description {
-      margin: 0 0 14px;
+    .description, .meta {
+      margin: 0 0 12px;
       color: var(--muted);
-      font-size: .9rem;
+      font-size: .88rem;
     }
 
-    .meta { font-size: .78rem; }
+    .meta { font-size: .75rem; }
 
-    .tags { gap: 6px; margin-bottom: 15px; }
+    .tags { margin-bottom: 14px; }
 
     .tag {
       padding: 3px 8px;
-      border-radius: 5px;
+      border-radius: 6px;
       color: var(--accent);
-      background: var(--soft);
-      font-size: .75rem;
+      background: var(--tint);
+      font-size: .73rem;
+      font-weight: 650;
     }
 
     details {
-      margin-bottom: 16px;
-      padding-top: 12px;
+      padding-top: 10px;
+      margin-bottom: 13px;
       border-top: 1px solid var(--line);
-      font-size: .86rem;
+      font-size: .85rem;
     }
 
     summary { font-weight: 650; }
-    details ul { padding-left: 18px; color: var(--muted); }
 
-    .repo-link {
+    details ul {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .repo {
       margin-top: auto;
       color: var(--accent);
-      font-weight: 750;
+      font-size: .88rem;
+      font-weight: 720;
     }
 
     .empty, .about {
-      padding: 24px;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      padding: 24px;
     }
 
     .empty { text-align: center; }
-    .about { margin-top: 50px; }
-    .about p { max-width: 700px; color: var(--muted); }
+    .about { margin-top: 48px; }
+    .about p { max-width: 680px; color: var(--muted); }
 
     footer {
-      padding: 22px 0;
+      padding-block: 22px;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: .85rem;
@@ -369,47 +429,49 @@
     }
 
     dialog {
-      width: min(1100px, 94vw);
+      width: min(1200px, 95vw);
       max-height: 94dvh;
-      padding: 16px;
+      padding: 14px;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 15px;
       color: var(--ink);
       background: var(--surface);
     }
 
-    dialog::backdrop { background: #120e1de0; }
+    dialog::backdrop { background: #07141de8; }
 
     .dialog-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
     }
 
-    .dialog-head h2 { margin: 0; font-size: 1.1rem; }
+    .dialog-head h2 { margin: 0; font-size: 1rem; }
 
+    /* Al ampliar, la imagen se muestra completa. */
     dialog img {
+      width: auto;
       max-height: 78dvh;
-      margin: auto;
+      margin-inline: auto;
       object-fit: contain;
     }
 
-    @media (max-width: 950px) {
+    @media (max-width: 960px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 700px) {
-      .hero, .grid { grid-template-columns: 1fr; }
-      .hero { padding: 42px 0; }
-      main { padding: 38px 0; }
-      .index-row { grid-template-columns: 88px 1fr; padding: 12px; }
+    @media (max-width: 680px) {
+      .hero-layout, .grid { grid-template-columns: 1fr; }
+      .wrap { width: calc(100% - 28px); }
+      .nav-links { font-size: .8rem; }
+      .theme { padding-inline: 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .card { transition: none; }
+      .preview img { transition: none; }
     }
   </style>
 </head>
@@ -417,102 +479,105 @@
 <body id="inicio">
   <a class="skip" href="#proyectos">Saltar a los proyectos</a>
 
-  <header>
-    <div class="wrap">
-      <nav aria-label="Navegación principal">
-        <a class="brand" href="#inicio" aria-label="Alejandra Iturralde, inicio">AI.</a>
-        <div class="nav-links">
-          <a href="#proyectos">Proyectos</a>
-          <a href="#sobre-mi">Sobre mí</a>
-          <button class="theme" id="theme" type="button" aria-pressed="false">Tema oscuro</button>
-        </div>
-      </nav>
-
-      <div class="hero">
-        <section aria-labelledby="nombre">
-          <p class="eyebrow">Portafolio académico · Ingeniería en Sistemas</p>
-          <h1 id="nombre">Alejandra<br>Iturralde</h1>
-          <p class="hero-description">
-            Explora mis aplicaciones de escritorio, proyectos web, videojuegos
-            y ejercicios de bases de datos, programación lógica y arquitectura.
-          </p>
-          <div class="hero-links">
-            <a href="#proyectos">Explorar proyectos ↓</a>
-            <a href="https://github.com/AlejandraIturralde">Mi GitHub ↗</a>
-          </div>
-          <p class="hero-total"><span id="total">12</span> proyectos académicos</p>
-        </section>
-
-        <section class="index" aria-labelledby="indice">
-          <h2 id="indice">Índice de proyectos</h2>
-
-          <div class="index-row">
-            <strong>Datos</strong>
-            <div class="index-links">
-              <a href="#pet-home">Pet Home Boarding</a>
-              <a href="#turo">TuroDW</a>
-            </div>
-          </div>
-
-          <div class="index-row">
-            <strong>Web</strong>
-            <div class="index-links">
-              <a href="#laravel">Personas e intereses</a>
-              <a href="#integrador">Solicitudes académicas</a>
-            </div>
-          </div>
-
-          <div class="index-row">
-            <strong>Java</strong>
-            <div class="index-links">
-              <a href="#say-farm">SAY Farm!</a>
-              <a href="#android">CRUD Android</a>
-            </div>
-          </div>
-
-          <div class="index-row">
-            <strong>Videojuegos</strong>
-            <div class="index-links">
-              <a href="#unity3d">Conducción 3D</a>
-              <a href="#unity2d">Aventura 2D</a>
-              <a href="#zombi">La Aventura del Zombi</a>
-            </div>
-          </div>
-
-          <div class="index-row">
-            <strong>Lógica</strong>
-            <div class="index-links">
-              <a href="#gremio">Gremio lógico</a>
-            </div>
-          </div>
-
-          <div class="index-row">
-            <strong>Arquitectura</strong>
-            <div class="index-links">
-              <a href="#mips-grupo">MIPS · Grupo 6</a>
-              <a href="#mips">MIPS · Ejercicios</a>
-            </div>
-          </div>
-        </section>
+  <div class="topbar">
+    <nav class="wrap nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Inicio, Alejandra Iturralde">AI</a>
+      <div class="nav-links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <button class="theme" id="theme" type="button" aria-pressed="false">
+          Tema oscuro
+        </button>
       </div>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-layout">
+      <section aria-labelledby="nombre">
+        <p class="eyebrow">Portafolio académico · Ingeniería en Sistemas</p>
+        <h1 id="nombre">Alejandra<br>Iturralde</h1>
+        <p class="intro">
+          Aplicaciones web y móviles, bases de datos, videojuegos y ejercicios
+          de programación. Explora los proyectos que he desarrollado durante mi carrera.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-button" href="#proyectos">Explorar los 12 proyectos ↓</a>
+          <a href="https://github.com/AlejandraIturralde">Mi GitHub ↗</a>
+        </div>
+      </section>
+
+      <section class="hero-index" aria-labelledby="titulo-indice">
+        <h2 id="titulo-indice">Índice de proyectos</h2>
+
+        <div class="index-row">
+          <strong>Datos</strong>
+          <div class="index-links">
+            <a href="#pet-home">Pet Home Boarding</a>
+            <a href="#turo">TuroDW</a>
+          </div>
+        </div>
+
+        <div class="index-row">
+          <strong>Web</strong>
+          <div class="index-links">
+            <a href="#laravel">Personas e intereses</a>
+            <a href="#integrador">Solicitudes académicas</a>
+          </div>
+        </div>
+
+        <div class="index-row">
+          <strong>Java</strong>
+          <div class="index-links">
+            <a href="#say-farm">SAY Farm!</a>
+            <a href="#android">CRUD Android</a>
+          </div>
+        </div>
+
+        <div class="index-row">
+          <strong>Videojuegos</strong>
+          <div class="index-links">
+            <a href="#unity3d">Conducción 3D</a>
+            <a href="#unity2d">Aventura 2D</a>
+            <a href="#zombi">La Aventura del Zombi</a>
+          </div>
+        </div>
+
+        <div class="index-row">
+          <strong>Lógica</strong>
+          <div class="index-links">
+            <a href="#gremio">Gremio lógico</a>
+          </div>
+        </div>
+
+        <div class="index-row">
+          <strong>Arquitectura</strong>
+          <div class="index-links">
+            <a href="#mips-grupo">MIPS · Grupo 6</a>
+            <a href="#mips">MIPS · Ejercicios</a>
+          </div>
+        </div>
+      </section>
     </div>
   </header>
 
   <main class="wrap">
     <section id="proyectos" aria-labelledby="titulo-proyectos">
-      <h2 class="section-title" id="titulo-proyectos">Mis proyectos</h2>
+      <div class="section-head">
+        <h2 id="titulo-proyectos">Mis proyectos</h2>
+      </div>
 
-      <label class="search-label" for="search">Buscar proyecto o tecnología</label>
+      <label class="search-label" for="search">Buscar por proyecto o tecnología</label>
       <input class="search" id="search" type="search"
              placeholder="Java, Unity, Laravel, MIPS…" autocomplete="off">
 
       <div class="filters" role="group" aria-label="Filtrar por materia">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">Todos</button>
-        <button class="filter" type="button" data-filter="bd1" aria-pressed="false">Bases de Datos I</button>
-        <button class="filter" type="button" data-filter="poo" aria-pressed="false">POO</button>
-        <button class="filter" type="button" data-filter="bd2" aria-pressed="false">Bases de Datos II</button>
-        <button class="filter" type="button" data-filter="lenguajes" aria-pressed="false">Lenguajes de Programación</button>
-        <button class="filter" type="button" data-filter="arquitectura" aria-pressed="false">Arquitectura</button>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-filter="bd1" aria-pressed="false">Bases de Datos I</button>
+        <button class="chip" type="button" data-filter="poo" aria-pressed="false">POO</button>
+        <button class="chip" type="button" data-filter="bd2" aria-pressed="false">Bases de Datos II</button>
+        <button class="chip" type="button" data-filter="lenguajes" aria-pressed="false">Lenguajes de Programación</button>
+        <button class="chip" type="button" data-filter="arquitectura" aria-pressed="false">Arquitectura</button>
       </div>
 
       <p class="results" id="results" role="status">12 proyectos</p>
@@ -520,34 +585,22 @@
 
       <div class="empty" id="empty" hidden>
         <p>No hay proyectos que coincidan con la búsqueda.</p>
-        <button class="reset" id="reset" type="button">Ver todos</button>
+        <button class="button" id="reset" type="button">Ver todos</button>
       </div>
 
       <noscript>
-        <p>Activa JavaScript para usar la galería y los filtros.</p>
-        <ul>
-          <li><a href="https://github.com/AlejandraIturralde/proyecto_base_1">Pet Home Boarding</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/Proyecto_POO">SAY Farm!</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/Proyecto_base_2">TuroDW</a></li>
-          <li><a href="https://github.com/sandbox-lab-david/proyecto-integrador">Solicitudes académicas</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/AndroidStudio">CRUD Android</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/laravel">Personas e intereses</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/ProyectoUnity3D">Conducción 3D</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/Lenguajes">Aventura 2D</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/ProyectoUnity2D">La Aventura del Zombi</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/lenguajes-ejercicio-Gremio-">Gremio lógico</a></li>
-          <li><a href="https://github.com/NathalyYcaza/Proyecto_Grupo_6">MIPS · Grupo 6</a></li>
-          <li><a href="https://github.com/AlejandraIturralde/MIPS">MIPS · Ejercicios</a></li>
-        </ul>
+        <p>Activa JavaScript para ver la galería y usar los filtros.</p>
+        <p><a href="https://github.com/AlejandraIturralde/AlejandraIturralde.github.io#readme">Consultar el índice de repositorios en GitHub</a></p>
       </noscript>
     </section>
 
     <section class="about" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
-      <h2 class="section-title" id="titulo-sobre-mi">Sobre mí</h2>
+      <h2 id="titulo-sobre-mi">Sobre mí</h2>
       <p>
         Soy Alejandra Iturralde, estudiante de Ingeniería en Sistemas.
         Me interesan el desarrollo de software, las bases de datos y la
-        creación de experiencias interactivas.
+        creación de experiencias interactivas. Aquí reúno mis ejercicios
+        individuales y proyectos en equipo.
       </p>
       <a href="https://github.com/AlejandraIturralde">Ver mi perfil de GitHub ↗</a>
     </section>
@@ -564,7 +617,7 @@
     <div class="dialog-head">
       <h2 id="viewer-title">Captura del proyecto</h2>
       <form method="dialog">
-        <button class="close" type="submit">Cerrar ×</button>
+        <button class="button" type="submit">Cerrar ×</button>
       </form>
     </div>
     <img id="viewer-image" alt="">
@@ -574,8 +627,8 @@
     <article class="card">
       <div class="media">
         <div class="placeholder" aria-hidden="true"></div>
-        <button class="image-button" type="button" hidden>
-          <img alt="">
+        <button class="preview" type="button" aria-haspopup="dialog">
+          <img alt="" loading="lazy" decoding="async">
           <span class="zoom" aria-hidden="true">Ampliar ↗</span>
         </button>
       </div>
@@ -586,12 +639,10 @@
         <p class="description"></p>
         <div class="tags"></div>
         <details>
-          <summary>Explorar el proyecto</summary>
+          <summary>Qué incluye</summary>
           <ul></ul>
         </details>
-        <a class="repo-link" target="_blank" rel="noopener noreferrer">
-          Ver repositorio ↗
-        </a>
+        <a class="repo" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
       </div>
     </article>
   </template>
@@ -605,7 +656,7 @@
       arquitectura: "Arquitectura"
     };
 
-    // Las capturas se cargan desde la carpeta imagenes junto a este archivo.
+    // Los archivos de imagen se buscan dentro de la carpeta imagenes/.
     const projects = [
       {
         id: "pet-home",
@@ -613,13 +664,13 @@
         category: "bd1",
         meta: "2026-1 · Completado",
         image: "hotel-mascotas.png",
-        color: "#294666",
-        description: "Aplicación de escritorio para gestionar mascotas, alojamientos y reservas, con paneles para usuarios, cuidadores y administradores.",
+        color: "#265b7b",
+        description: "Aplicación de escritorio para gestionar mascotas, alojamientos, reservas y pagos.",
         tags: ["Java", "Swing", "PostgreSQL", "JDBC"],
         features: [
-          "Gestión de usuarios, mascotas y alojamientos.",
-          "Reservas, registro de cuidados, pagos y transporte.",
-          "Panel de administración y reportes en PDF."
+          "Paneles para usuarios, cuidadores y administradores.",
+          "Reservas, transporte y registro de cuidados.",
+          "Indicadores y reportes en PDF."
         ],
         repo: "https://github.com/AlejandraIturralde/proyecto_base_1"
       },
@@ -628,12 +679,12 @@
         title: "SAY Farm!",
         category: "poo",
         image: "say-farm.png",
-        color: "#3d604e",
-        description: "Simulador de granja para cultivar alimentos, cuidar animales y guardar partidas por jugador.",
+        color: "#694e32",
+        description: "Simulador de granja con cultivos, cuidado de animales y partidas guardadas por jugador.",
         tags: ["Java", "Swing", "POO", "Serialización"],
         features: [
           "Compra de parcelas, siembra, riego y cosecha.",
-          "Cuidado de animales y venta de productos.",
+          "Alimentación de animales y venta de productos.",
           "Guardado y recuperación de partidas."
         ],
         repo: "https://github.com/AlejandraIturralde/Proyecto_POO"
@@ -643,13 +694,13 @@
         title: "TuroDW",
         category: "bd2",
         image: "turo-dw.png",
-        color: "#645082",
-        description: "Dashboard de escritorio para explorar información de alquiler de vehículos mediante indicadores, gráficos, filtros y reportes.",
+        color: "#58407e",
+        description: "Panel de análisis de alquiler de vehículos con indicadores, gráficos y filtros.",
         tags: ["Java", "PostgreSQL", "Maven", "JFreeChart"],
         features: [
-          "Resumen de indicadores de reservas y viajes.",
+          "Indicadores de reservas y viajes.",
           "Paneles de finanzas, vehículos y usuarios.",
-          "Reportes con exportación a PDF."
+          "Exportación de reportes a PDF."
         ],
         repo: "https://github.com/AlejandraIturralde/Proyecto_base_2"
       },
@@ -659,12 +710,12 @@
         category: "lenguajes",
         meta: "2026-2 · Completado",
         image: "solicitudes-academicas.png",
-        color: "#78516b",
+        color: "#75465f",
         description: "Proyecto integrador en equipo para gestionar solicitudes académicas, con acceso por roles y un chatbot basado en Prolog.",
         tags: ["PHP", "Laravel", "PostgreSQL", "Prolog"],
         features: [
           "Registro y acceso por roles.",
-          "Administración académica y solicitudes.",
+          "Administración académica y gestión de solicitudes.",
           "Integración con un servidor SWI-Prolog."
         ],
         repo: "https://github.com/sandbox-lab-david/proyecto-integrador"
@@ -674,13 +725,13 @@
         title: "CRUD Android",
         category: "lenguajes",
         image: "android-personas.png",
-        color: "#35646a",
-        description: "Aplicación Android para registrar, consultar, actualizar y eliminar personas con almacenamiento local.",
+        color: "#39616e",
+        description: "Aplicación móvil para registrar, buscar, actualizar y eliminar personas en una base local.",
         tags: ["Java", "Android", "SQLite"],
         features: [
           "Formulario de registro y búsqueda por ID.",
           "Actualización y eliminación de registros.",
-          "Listado de personas guardadas en SQLite."
+          "Listado de personas almacenadas en SQLite."
         ],
         repo: "https://github.com/AlejandraIturralde/AndroidStudio"
       },
@@ -689,8 +740,8 @@
         title: "Personas e intereses",
         category: "lenguajes",
         image: "laravel-personas.png",
-        color: "#86513d",
-        description: "Aplicación web EjemploSeg para registrar personas e intereses y asociarlos desde un panel con autenticación.",
+        color: "#78563b",
+        description: "Aplicación web EjemploSeg para registrar personas, asociar intereses y consultar las cuentas de acceso.",
         tags: ["PHP", "Laravel", "Blade", "Tailwind CSS"],
         features: [
           "Registro de cuentas e inicio de sesión.",
@@ -704,8 +755,8 @@
         title: "Conducción 3D",
         category: "lenguajes",
         image: "unity-conduccion-3d.png",
-        color: "#505b80",
-        description: "Prototipo de conducción en Unity con un circuito cerrado, barreras laterales y obstáculos.",
+        color: "#485b75",
+        description: "Prototipo de conducción con un circuito cerrado, barreras laterales y obstáculos.",
         tags: ["C#", "Unity", "3D"],
         features: [
           "Control del vehículo y cámara de seguimiento.",
@@ -719,8 +770,8 @@
         title: "Aventura 2D",
         category: "lenguajes",
         image: "unity-aventura-2d.png",
-        color: "#476556",
-        description: "Juego de plataformas con enemigos, objetos recolectables y un sistema de vidas y puntaje.",
+        color: "#38695a",
+        description: "Juego de plataformas con enemigos, objetos recolectables, vidas y puntaje.",
         tags: ["C#", "Unity", "2D"],
         features: [
           "Movimiento, salto y cámara de seguimiento.",
@@ -735,13 +786,13 @@
         category: "lenguajes",
         meta: "2026 · Proyecto en equipo",
         image: "unity-aventura-zombi.png",
-        color: "#35645b",
-        description: "Videojuego de plataformas en el que un zombi atraviesa dos niveles, recoge monedas y gemas y busca la llave para volver a casa.",
+        color: "#276455",
+        description: "Juego de plataformas en el que un zombi atraviesa dos niveles, recoge monedas y gemas y busca la llave para volver a casa.",
         tags: ["Unity 6", "C#", "2D", "JSON"],
         features: [
           "Proyecto desarrollado por Alejandra Iturralde y Marcos López.",
-          "Mi aporte: primer nivel, GameManager con eventos, interfaz común de recolección y HUD.",
-          "Guardado en JSON, menú de pausa y resumen de puntaje, tiempo, vidas y objetos recogidos."
+          "Mi aporte: primer nivel, gestor de partida con eventos, interfaz de recolección y HUD.",
+          "Guardado en JSON, menú de pausa y resumen de partida."
         ],
         repo: "https://github.com/AlejandraIturralde/ProyectoUnity2D"
       },
@@ -750,12 +801,12 @@
         title: "Gremio lógico",
         category: "lenguajes",
         image: "prolog-gremio.png",
-        color: "#725b37",
-        description: "Base de conocimiento en Prolog para consultar personajes, misiones e inventarios de un gremio de aventureros.",
+        color: "#5b5439",
+        description: "Base de conocimiento en Prolog para consultar personajes, misiones e inventarios de un gremio.",
         tags: ["Prolog", "SWI-Prolog", "Lógica"],
         features: [
           "Hechos sobre personajes, armas, misiones e inventarios.",
-          "Reglas para verificar los requisitos de una misión.",
+          "Reglas para verificar requisitos de una misión.",
           "Cálculos de experiencia y consultas sobre listas."
         ],
         repo: "https://github.com/AlejandraIturralde/lenguajes-ejercicio-Gremio-"
@@ -765,11 +816,11 @@
         title: "MIPS · Proyecto Grupo 6",
         category: "arquitectura",
         image: "mips-grupo-6.png",
-        color: "#66526b",
-        description: "Proyecto en equipo desarrollado en ensamblador MIPS para la materia de Arquitectura.",
+        color: "#594265",
+        description: "Proyecto colaborativo en ensamblador MIPS para la materia de Arquitectura.",
         tags: ["MIPS", "Ensamblador", "Arquitectura"],
         features: [
-          "Trabajo colaborativo del Grupo 6.",
+          "Trabajo en equipo del Grupo 6.",
           "Código y materiales en el repositorio compartido."
         ],
         repo: "https://github.com/NathalyYcaza/Proyecto_Grupo_6"
@@ -779,8 +830,8 @@
         title: "MIPS · Ejercicios",
         category: "arquitectura",
         image: "mips-ejercicios.png",
-        color: "#3f586a",
-        description: "Ejercicios de programación de bajo nivel en ensamblador MIPS para la materia de Arquitectura.",
+        color: "#3b586d",
+        description: "Ejercicios de programación de bajo nivel para la materia de Arquitectura.",
         tags: ["MIPS", "Ensamblador", "Arquitectura"],
         features: [
           "Práctica con instrucciones de ensamblador MIPS.",
@@ -790,18 +841,18 @@
       }
     ];
 
-    const grid = document.querySelector("#grid");
     const template = document.querySelector("#project-template");
+    const grid = document.querySelector("#grid");
     const search = document.querySelector("#search");
-    const filters = document.querySelectorAll(".filter");
+    const filters = document.querySelectorAll(".chip");
     const results = document.querySelector("#results");
     const empty = document.querySelector("#empty");
     const viewer = document.querySelector("#viewer");
     const viewerTitle = document.querySelector("#viewer-title");
     const viewerImage = document.querySelector("#viewer-image");
-    const themeButton = document.querySelector("#theme");
-    const cards = new Map();
+    const theme = document.querySelector("#theme");
 
+    const cards = new Map();
     let activeFilter = "all";
 
     function normalize(text) {
@@ -812,12 +863,12 @@
       const card = template.content.firstElementChild.cloneNode(true);
       const media = card.querySelector(".media");
       const placeholder = card.querySelector(".placeholder");
-      const imageButton = card.querySelector(".image-button");
-      const image = imageButton.querySelector("img");
+      const preview = card.querySelector(".preview");
+      const image = preview.querySelector("img");
       const metadata = card.querySelector(".meta");
       const tags = card.querySelector(".tags");
       const features = card.querySelector("ul");
-      const repoLink = card.querySelector(".repo-link");
+      const repo = card.querySelector(".repo");
 
       card.id = project.id;
       media.style.setProperty("--cover", project.color);
@@ -844,25 +895,25 @@
         features.append(item);
       });
 
-      repoLink.href = project.repo;
-      repoLink.setAttribute("aria-label", `Ver repositorio de ${project.title}`);
+      repo.href = project.repo;
+      repo.setAttribute("aria-label", `Ver repositorio de ${project.title}`);
 
       image.alt = `Captura de ${project.title}`;
-      imageButton.setAttribute("aria-label", `Ampliar captura de ${project.title}`);
+      preview.setAttribute("aria-label", `Ampliar captura de ${project.title}`);
 
       image.addEventListener("load", () => {
+        preview.classList.add("ready");
         placeholder.hidden = true;
-        imageButton.hidden = false;
       });
 
       image.addEventListener("error", () => {
+        preview.classList.remove("ready");
         placeholder.hidden = false;
-        imageButton.hidden = true;
       });
 
-      imageButton.addEventListener("click", () => {
+      preview.addEventListener("click", () => {
         viewerTitle.textContent = project.title;
-        viewerImage.src = image.src;
+        viewerImage.src = image.currentSrc || image.src;
         viewerImage.alt = image.alt;
         viewer.showModal();
       });
@@ -871,9 +922,15 @@
       return card;
     }
 
+    projects.forEach(project => {
+      const card = createCard(project);
+      cards.set(project.id, card);
+      grid.append(card);
+    });
+
     function applyFilters() {
       const query = normalize(search.value.trim());
-      let visible = 0;
+      let count = 0;
 
       projects.forEach(project => {
         const searchable = normalize([
@@ -888,7 +945,7 @@
         const show = matchesSubject && searchable.includes(query);
 
         cards.get(project.id).hidden = !show;
-        if (show) visible++;
+        if (show) count++;
       });
 
       filters.forEach(button => {
@@ -899,9 +956,8 @@
       });
 
       results.textContent =
-        `${visible} ${visible === 1 ? "proyecto" : "proyectos"} de ${projects.length}`;
-
-      empty.hidden = visible !== 0;
+        `${count} ${count === 1 ? "proyecto" : "proyectos"} de ${projects.length}`;
+      empty.hidden = count !== 0;
     }
 
     function resetFilters() {
@@ -910,19 +966,13 @@
       applyFilters();
     }
 
-    function revealProject(hash) {
+    function showLinkedProject(hash) {
       const card = cards.get(hash.slice(1));
       if (!card) return;
 
       resetFilters();
       card.scrollIntoView({ block: "start" });
     }
-
-    projects.forEach(project => {
-      const card = createCard(project);
-      cards.set(project.id, card);
-      grid.append(card);
-    });
 
     filters.forEach(button => {
       button.addEventListener("click", () => {
@@ -941,45 +991,44 @@
     document.querySelectorAll(".index-links a").forEach(link => {
       link.addEventListener("click", () => {
         if (link.hash === location.hash) {
-          revealProject(link.hash);
+          showLinkedProject(link.hash);
         } else {
           resetFilters();
         }
       });
     });
 
-    window.addEventListener("hashchange", () => revealProject(location.hash));
-
-    function setTheme(dark) {
-      document.body.classList.toggle("dark", dark);
-      themeButton.textContent = dark ? "Tema claro" : "Tema oscuro";
-      themeButton.setAttribute("aria-pressed", String(dark));
-    }
+    window.addEventListener("hashchange", () => showLinkedProject(location.hash));
 
     let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
     try {
-      const savedTheme = localStorage.getItem("alejandra-portfolio-theme");
-      if (savedTheme) dark = savedTheme === "dark";
+      const saved = localStorage.getItem("alejandra-portfolio-theme");
+      if (saved === "dark" || saved === "light") dark = saved === "dark";
     } catch {
-      // Usa el tema del sistema si el navegador bloquea el almacenamiento.
+      // El tema del sistema es suficiente si el almacenamiento está bloqueado.
     }
 
-    setTheme(dark);
+    function setTheme() {
+      document.body.classList.toggle("dark", dark);
+      theme.textContent = dark ? "Tema claro" : "Tema oscuro";
+      theme.setAttribute("aria-pressed", String(dark));
+    }
 
-    themeButton.addEventListener("click", () => {
+    theme.addEventListener("click", () => {
       dark = !dark;
-      setTheme(dark);
+      setTheme();
+
       try {
         localStorage.setItem("alejandra-portfolio-theme", dark ? "dark" : "light");
       } catch {
-        // El tema sigue funcionando durante la visita.
+        // El cambio de tema funciona durante la visita.
       }
     });
 
-    document.querySelector("#total").textContent = projects.length;
+    setTheme();
     applyFilters();
-    revealProject(location.hash);
+    showLinkedProject(location.hash);
   </script>
 </body>
 </html>
