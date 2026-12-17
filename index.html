@@ -6,6 +6,68 @@
   <meta name="description" content="Portafolio académico de Alejandra Iturralde. Proyectos de software, bases de datos, videojuegos y arquitectura de computadores.">
   <title>Alejandra Iturralde · Portafolio académico</title>
 
+  /* Paleta morada · tema claro */
+:root {
+  --page: #f7f3fc;
+  --surface: #fffdfd;
+  --ink: #251834;
+  --muted: #62536e;
+  --line: #e3d8ee;
+  --accent: #6736a5;
+  --accent-ink: #ffffff;
+  --tint: #f1e7fc;
+  --hero: #241337;
+  --hero-ink: #fff9ff;
+  --hero-muted: #e0d2ee;
+  --hero-accent: #edd9ff;
+  --shadow: 0 12px 28px #3b175510;
+}
+
+/* Paleta morada · tema oscuro */
+body.dark {
+  --page: #17111f;
+  --surface: #241a30;
+  --ink: #f9f2ff;
+  --muted: #d2c3df;
+  --line: #463555;
+  --accent: #dcc0ff;
+  --accent-ink: #28143e;
+  --tint: #382749;
+  --hero: #231331;
+  --shadow: 0 12px 30px #00000032;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 88% 8%, #824abf 0%, transparent 53%),
+    linear-gradient(135deg, var(--hero), #442468);
+}
+
+.hero-button {
+  color: #30174a;
+  background: var(--hero-accent);
+}
+
+.hero-index {
+  border-color: #ead4ff45;
+  background: #1b0b3040;
+}
+
+.hero :focus-visible {
+  outline-color: var(--hero-accent);
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.zoom {
+  background: #261634ee;
+}
+
+dialog::backdrop {
+  background: #1c0d2bea;
+}
   <style>
     :root {
       color-scheme: light;
